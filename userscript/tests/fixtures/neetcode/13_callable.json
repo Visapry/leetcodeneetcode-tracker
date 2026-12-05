@@ -1,0 +1,33 @@
+{
+  "url": "https://neetcode.io/api/callableFunctionHttp",
+  "status": 200,
+  "request": {
+    "data": {
+      "functionId": "saveProblemAttemptSession",
+      "problemId": "duplicate-integer",
+      "sessionStartedAt": "2026-12-05T14:44:22.545Z",
+      "completedAt": "2026-12-05T14:55:23.398Z",
+      "language": "java",
+      "accepted": true,
+      "attemptCount": 1,
+      "openedSolutions": false,
+      "openedSubmissions": false,
+      "usedNeetBot": false,
+      "usedHints": false,
+      "usedDebug": false,
+      "soloSolve": true,
+      "timeSpentMs": 660853,
+      "difficulty": "Easy",
+      "topics": [
+        "Array",
+        "Hash Table",
+        "Sorting"
+      ]
+    }
+  },
+  "response": {
+    "data": {
+      "success": true
+    }
+  }
+}

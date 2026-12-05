@@ -1,0 +1,81 @@
+{
+  "url": "https://neetcode.io/api/runCodeFunctionHttp",
+  "status": 200,
+  "request": {
+    "data": {
+      "problemId": "duplicate-integer",
+      "rawCode": "<redacted code>",
+      "lang": "java",
+      "testCases": [
+        "nums=[1,2,3,3]",
+        "nums=[1,2,3,4]"
+      ]
+    }
+  },
+  "response": {
+    "data": [
+      {
+        "token": "2526fa3b-6d08-4b2a-92ca-7c1730ab69e3",
+        "language_id": 2,
+        "status": {
+          "id": 4,
+          "description": "Wrong Answer"
+        },
+        "stdout": "",
+        "stderr": "",
+        "compile_output": "",
+        "exit_code": 0,
+        "exit_signal": null,
+        "time": "0.052",
+        "wall_time": "0.050",
+        "memory": 65412,
+        "message": null,
+        "created_at": "2026-12-05T14:54:06.598Z",
+        "finished_at": "2026-12-05T14:54:07.152Z",
+        "test_case_count": 1,
+        "correct_test_case_count": 0,
+        "last_executed_test_case": {
+          "input": "nums=[1,2,3,3]",
+          "expected_output": "true",
+          "user_output": "",
+          "user_logs": "",
+          "test_case_index": 0
+        },
+        "error_offset": 6,
+        "user_logs": "",
+        "error_line": 8
+      },
+      {
+        "token": "b93c44c9-af7d-43af-870a-ac106ad9e704",
+        "language_id": 2,
+        "status": {
+          "id": 4,
+          "description": "Wrong Answer"
+        },
+        "stdout": "",
+        "stderr": "",
+        "compile_output": "",
+        "exit_code": 0,
+        "exit_signal": null,
+        "time": "0.052",
+        "wall_time": "0.046",
+        "memory": 63944,
+        "message": null,
+        "created_at": "2026-12-05T14:54:06.604Z",
+        "finished_at": "2026-12-05T14:54:07.156Z",
+        "test_case_count": 1,
+        "correct_test_case_count": 0,
+        "last_executed_test_case": {
+          "input": "nums=[1,2,3,4]",
+          "expected_output": "false",
+          "user_output": "",
+          "user_logs": "",
+          "test_case_index": 0
+        },
+        "error_offset": 6,
+        "user_logs": "",
+        "error_line": 8
+      }
+    ]
+  }
+}

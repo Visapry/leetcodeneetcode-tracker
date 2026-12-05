@@ -1,0 +1,745 @@
+{
+  "url": "https://neetcode.io/api/executeCodeFunctionHttp",
+  "status": 200,
+  "request": {
+    "data": {
+      "problemId": "duplicate-integer",
+      "rawCode": "<redacted code>",
+      "lang": "java"
+    }
+  },
+  "response": {
+    "data": {
+      "token": "2946cbea-4bd8-4282-ba84-9b90c53eac72",
+      "language_id": 2,
+      "status": {
+        "id": 3,
+        "description": "Accepted"
+      },
+      "stdout": "",
+      "stderr": "",
+      "compile_output": "",
+      "exit_code": 0,
+      "exit_signal": null,
+      "time": "0.197",
+      "wall_time": "0.092",
+      "memory": 65616,
+      "message": null,
+      "created_at": "2026-12-05T14:55:22.403Z",
+      "finished_at": "2026-12-05T14:55:22.908Z",
+      "test_case_count": 34,
+      "correct_test_case_count": 34,
+      "error_offset": 6,
+      "user_logs": "",
+      "date": "2026-12-05T14:55:22.918Z",
+      "streakUpdate": {
+        "isFirstOfDay": false,
+        "currentStreak": 1,
+        "maxStreak": 3
+      },
+      "distribution": {
+        "timeDistribution": {
+          "points": [
+            {
+              "value": 48,
+              "rangeMin": 32,
+              "rangeMax": 64,
+              "count": 10021,
+              "percentage": 9.7,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 80,
+              "rangeMin": 64,
+              "rangeMax": 96,
+              "count": 4872,
+              "percentage": 4.7,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 112,
+              "rangeMin": 96,
+              "rangeMax": 128,
+              "count": 19,
+              "percentage": 0,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 144,
+              "rangeMin": 128,
+              "rangeMax": 160,
+              "count": 1916,
+              "percentage": 1.9,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 176,
+              "rangeMin": 160,
+              "rangeMax": 192,
+              "count": 25873,
+              "percentage": 25,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 208,
+              "rangeMin": 192,
+              "rangeMax": 224,
+              "count": 23912,
+              "percentage": 23.1,
+              "isUserPoint": true,
+              "hasSample": true
+            },
+            {
+              "value": 240,
+              "rangeMin": 224,
+              "rangeMax": 256,
+              "count": 21773,
+              "percentage": 21.1,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 272,
+              "rangeMin": 256,
+              "rangeMax": 288,
+              "count": 8551,
+              "percentage": 8.3,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 304,
+              "rangeMin": 288,
+              "rangeMax": 320,
+              "count": 2572,
+              "percentage": 2.5,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 336,
+              "rangeMin": 320,
+              "rangeMax": 352,
+              "count": 1526,
+              "percentage": 1.5,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 368,
+              "rangeMin": 352,
+              "rangeMax": 384,
+              "count": 759,
+              "percentage": 0.7,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 400,
+              "rangeMin": 384,
+              "rangeMax": 416,
+              "count": 371,
+              "percentage": 0.4,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 432,
+              "rangeMin": 416,
+              "rangeMax": 448,
+              "count": 205,
+              "percentage": 0.2,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 464,
+              "rangeMin": 448,
+              "rangeMax": 480,
+              "count": 173,
+              "percentage": 0.2,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 496,
+              "rangeMin": 480,
+              "rangeMax": 512,
+              "count": 164,
+              "percentage": 0.2,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 528,
+              "rangeMin": 512,
+              "rangeMax": 544,
+              "count": 94,
+              "percentage": 0.1,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 560,
+              "rangeMin": 544,
+              "rangeMax": 576,
+              "count": 61,
+              "percentage": 0.1,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 592,
+              "rangeMin": 576,
+              "rangeMax": 608,
+              "count": 67,
+              "percentage": 0.1,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 624,
+              "rangeMin": 608,
+              "rangeMax": 640,
+              "count": 49,
+              "percentage": 0,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 656,
+              "rangeMin": 640,
+              "rangeMax": 672,
+              "count": 53,
+              "percentage": 0.1,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 688,
+              "rangeMin": 672,
+              "rangeMax": 704,
+              "count": 25,
+              "percentage": 0,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 720,
+              "rangeMin": 704,
+              "rangeMax": 736,
+              "count": 67,
+              "percentage": 0.1,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 752,
+              "rangeMin": 736,
+              "rangeMax": 768,
+              "count": 61,
+              "percentage": 0.1,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 784,
+              "rangeMin": 768,
+              "rangeMax": 800,
+              "count": 26,
+              "percentage": 0,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 816,
+              "rangeMin": 800,
+              "rangeMax": 832,
+              "count": 28,
+              "percentage": 0,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 848,
+              "rangeMin": 832,
+              "rangeMax": 864,
+              "count": 24,
+              "percentage": 0,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 880,
+              "rangeMin": 864,
+              "rangeMax": 896,
+              "count": 14,
+              "percentage": 0,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 912,
+              "rangeMin": 896,
+              "rangeMax": 928,
+              "count": 9,
+              "percentage": 0,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 944,
+              "rangeMin": 928,
+              "rangeMax": 960,
+              "count": 12,
+              "percentage": 0,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 976,
+              "rangeMin": 960,
+              "rangeMax": 992,
+              "count": 13,
+              "percentage": 0,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 1008,
+              "rangeMin": 992,
+              "rangeMax": 1024,
+              "count": 7,
+              "percentage": 0,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 1040,
+              "rangeMin": 1024,
+              "rangeMax": 1056,
+              "count": 14,
+              "percentage": 0,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 1072,
+              "rangeMin": 1056,
+              "rangeMax": 1088,
+              "count": 14,
+              "percentage": 0,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 1104,
+              "rangeMin": 1088,
+              "rangeMax": 1120,
+              "count": 6,
+              "percentage": 0,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 1136,
+              "rangeMin": 1120,
+              "rangeMax": 1152,
+              "count": 3,
+              "percentage": 0,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 1168,
+              "rangeMin": 1152,
+              "rangeMax": 1184,
+              "count": 2,
+              "percentage": 0,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 1232,
+              "rangeMin": 1216,
+              "rangeMax": 1248,
+              "count": 2,
+              "percentage": 0,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 1264,
+              "rangeMin": 1248,
+              "rangeMax": 1280,
+              "count": 2,
+              "percentage": 0,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 1296,
+              "rangeMin": 1280,
+              "rangeMax": 1312,
+              "count": 1,
+              "percentage": 0,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 1328,
+              "rangeMin": 1312,
+              "rangeMax": 1344,
+              "count": 2,
+              "percentage": 0,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 1392,
+              "rangeMin": 1376,
+              "rangeMax": 1408,
+              "count": 1,
+              "percentage": 0,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 1424,
+              "rangeMin": 1408,
+              "rangeMax": 1440,
+              "count": 2,
+              "percentage": 0,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 1488,
+              "rangeMin": 1472,
+              "rangeMax": 1504,
+              "count": 2,
+              "percentage": 0,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 2096,
+              "rangeMin": 2080,
+              "rangeMax": 2112,
+              "count": 1,
+              "percentage": 0,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 2288,
+              "rangeMin": 2272,
+              "rangeMax": 2304,
+              "count": 1,
+              "percentage": 0,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 2480,
+              "rangeMin": 2464,
+              "rangeMax": 2496,
+              "count": 1,
+              "percentage": 0,
+              "isUserPoint": false,
+              "hasSample": true
+            }
+          ],
+          "percentile": 58.69,
+          "bucketWidth": 32
+        },
+        "memoryDistribution": {
+          "points": [
+            {
+              "value": 50.4,
+              "rangeMin": 49.6,
+              "rangeMax": 51.2,
+              "count": 35,
+              "percentage": 0,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 52,
+              "rangeMin": 51.2,
+              "rangeMax": 52.8,
+              "count": 55,
+              "percentage": 0.1,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 53.6,
+              "rangeMin": 52.8,
+              "rangeMax": 54.4,
+              "count": 32,
+              "percentage": 0,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 55.2,
+              "rangeMin": 54.4,
+              "rangeMax": 56,
+              "count": 13,
+              "percentage": 0,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 56.8,
+              "rangeMin": 56,
+              "rangeMax": 57.6,
+              "count": 120,
+              "percentage": 0.1,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 58.4,
+              "rangeMin": 57.6,
+              "rangeMax": 59.2,
+              "count": 4366,
+              "percentage": 4.2,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 60,
+              "rangeMin": 59.2,
+              "rangeMax": 60.8,
+              "count": 10914,
+              "percentage": 10.6,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 61.6,
+              "rangeMin": 60.8,
+              "rangeMax": 62.4,
+              "count": 14883,
+              "percentage": 14.4,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 63.2,
+              "rangeMin": 62.4,
+              "rangeMax": 64,
+              "count": 56229,
+              "percentage": 54.4,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 64.8,
+              "rangeMin": 64,
+              "rangeMax": 65.6,
+              "count": 13106,
+              "percentage": 12.7,
+              "isUserPoint": true,
+              "hasSample": true
+            },
+            {
+              "value": 66.4,
+              "rangeMin": 65.6,
+              "rangeMax": 67.2,
+              "count": 1117,
+              "percentage": 1.1,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 68,
+              "rangeMin": 67.2,
+              "rangeMax": 68.8,
+              "count": 983,
+              "percentage": 1,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 69.6,
+              "rangeMin": 68.8,
+              "rangeMax": 70.4,
+              "count": 544,
+              "percentage": 0.5,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 71.2,
+              "rangeMin": 70.4,
+              "rangeMax": 72,
+              "count": 400,
+              "percentage": 0.4,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 72.8,
+              "rangeMin": 72,
+              "rangeMax": 73.6,
+              "count": 247,
+              "percentage": 0.2,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 74.4,
+              "rangeMin": 73.6,
+              "rangeMax": 75.2,
+              "count": 108,
+              "percentage": 0.1,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 76,
+              "rangeMin": 75.2,
+              "rangeMax": 76.8,
+              "count": 72,
+              "percentage": 0.1,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 77.6,
+              "rangeMin": 76.8,
+              "rangeMax": 78.4,
+              "count": 71,
+              "percentage": 0.1,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 79.2,
+              "rangeMin": 78.4,
+              "rangeMax": 80,
+              "count": 33,
+              "percentage": 0,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 80.8,
+              "rangeMin": 80,
+              "rangeMax": 81.6,
+              "count": 15,
+              "percentage": 0,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 82.4,
+              "rangeMin": 81.6,
+              "rangeMax": 83.2,
+              "count": 5,
+              "percentage": 0,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 84,
+              "rangeMin": 83.2,
+              "rangeMax": 84.8,
+              "count": 3,
+              "percentage": 0,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 87.2,
+              "rangeMin": 86.4,
+              "rangeMax": 88,
+              "count": 1,
+              "percentage": 0,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 90.4,
+              "rangeMin": 89.6,
+              "rangeMax": 91.2,
+              "count": 3,
+              "percentage": 0,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 92,
+              "rangeMin": 91.2,
+              "rangeMax": 92.8,
+              "count": 4,
+              "percentage": 0,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 93.6,
+              "rangeMin": 92.8,
+              "rangeMax": 94.4,
+              "count": 4,
+              "percentage": 0,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 269.6,
+              "rangeMin": 268.8,
+              "rangeMax": 270.4,
+              "count": 2,
+              "percentage": 0,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 271.2,
+              "rangeMin": 270.4,
+              "rangeMax": 272,
+              "count": 1,
+              "percentage": 0,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 384.8,
+              "rangeMin": 384,
+              "rangeMax": 385.6,
+              "count": 2,
+              "percentage": 0,
+              "isUserPoint": false,
+              "hasSample": true
+            },
+            {
+              "value": 388,
+              "rangeMin": 387.2,
+              "rangeMax": 388.8,
+              "count": 1,
+              "percentage": 0,
+              "isUserPoint": false,
+              "hasSample": true
+            }
+          ],
+          "percentile": 16.18,
+          "bucketWidth": 1.6
+        },
+        "userSubmission": {
+          "time": 197,
+          "memory": 64.1
+        }
+      },
+      "submissionIndex": 0
+    }
+  }
+}

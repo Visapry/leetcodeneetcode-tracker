@@ -1,0 +1,12 @@
+data/
+backups/
+scripts/.cache/
+.env
+node_modules/
+__pycache__/
+.pytest_cache/
+.venv/
+.bundle.tmp.js
+leetcodeProblemsAll.txt
+*.har
+userscript/leetcode-tracker.user.js

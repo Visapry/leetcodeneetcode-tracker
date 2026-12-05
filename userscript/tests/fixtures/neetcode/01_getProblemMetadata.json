@@ -1,0 +1,34 @@
+{
+  "url": "https://neetcode.io/api/getProblemMetadataFunctionHttp",
+  "status": 200,
+  "request": {
+    "data": {
+      "problemId": "duplicate-integer"
+    }
+  },
+  "response": {
+    "data": {
+      "id": "duplicate-integer",
+      "name": "Contains Duplicate",
+      "difficulty": "Easy",
+      "topics": [
+        "Array",
+        "Hash Table",
+        "Sorting"
+      ],
+      "tag": "NeetCode150",
+      "availableLanguages": [
+        "python",
+        "java",
+        "cpp",
+        "javascript",
+        "typescript",
+        "csharp",
+        "go",
+        "kotlin",
+        "swift",
+        "rust"
+      ]
+    }
+  }
+}

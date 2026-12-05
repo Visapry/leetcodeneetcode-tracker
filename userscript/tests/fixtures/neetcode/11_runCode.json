@@ -1,0 +1,79 @@
+{
+  "url": "https://neetcode.io/api/runCodeFunctionHttp",
+  "status": 200,
+  "request": {
+    "data": {
+      "problemId": "duplicate-integer",
+      "rawCode": "<redacted code>",
+      "lang": "java",
+      "testCases": [
+        "nums=[1,2,3,3]",
+        "nums=[1,2,3,4]"
+      ]
+    }
+  },
+  "response": {
+    "data": [
+      {
+        "token": "4807a76b-47c1-4fc5-abff-34e296eea8e5",
+        "language_id": 2,
+        "status": {
+          "id": 3,
+          "description": "Accepted"
+        },
+        "stdout": "",
+        "stderr": "",
+        "compile_output": "",
+        "exit_code": 0,
+        "exit_signal": null,
+        "time": "0.063",
+        "wall_time": "0.045",
+        "memory": 64624,
+        "message": null,
+        "created_at": "2026-12-05T14:55:17.955Z",
+        "finished_at": "2026-12-05T14:55:18.768Z",
+        "test_case_count": 1,
+        "correct_test_case_count": 1,
+        "last_executed_test_case": {
+          "input": "nums=[1,2,3,3]",
+          "expected_output": "true",
+          "user_output": "true",
+          "user_logs": "",
+          "test_case_index": 0
+        },
+        "error_offset": 6,
+        "user_logs": ""
+      },
+      {
+        "token": "12a19af3-983e-4878-b2ed-9139051a6776",
+        "language_id": 2,
+        "status": {
+          "id": 3,
+          "description": "Accepted"
+        },
+        "stdout": "",
+        "stderr": "",
+        "compile_output": "",
+        "exit_code": 0,
+        "exit_signal": null,
+        "time": "0.065",
+        "wall_time": "0.060",
+        "memory": 66220,
+        "message": null,
+        "created_at": "2026-12-05T14:55:17.971Z",
+        "finished_at": "2026-12-05T14:55:18.757Z",
+        "test_case_count": 1,
+        "correct_test_case_count": 1,
+        "last_executed_test_case": {
+          "input": "nums=[1,2,3,4]",
+          "expected_output": "false",
+          "user_output": "false",
+          "user_logs": "",
+          "test_case_index": 0
+        },
+        "error_offset": 6,
+        "user_logs": ""
+      }
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "url": "https://neetcode.io/api/runCodeFunctionHttp",
+  "status": 200,
+  "request": {
+    "data": {
+      "problemId": "duplicate-integer",
+      "rawCode": "<redacted code>",
+      "lang": "java",
+      "testCases": [
+        "nums=[1,2,3,3]",
+        "nums=[1,2,3,4]"
+      ]
+    }
+  },
+  "response": {
+    "data": [
+      {
+        "token": "41888eab-10dd-4f0c-ba73-fcaf1c4b6815",
+        "language_id": 2,
+        "status": {
+          "id": 6,
+          "description": "Compilation Error"
+        },
+        "stdout": "",
+        "stderr": "",
+        "compile_output": "",
+        "exit_code": 1,
+        "exit_signal": null,
+        "time": "1.093",
+        "wall_time": "0.487",
+        "memory": 94272,
+        "message": "",
+        "created_at": "2026-12-05T14:54:17.415Z",
+        "finished_at": "2026-12-05T14:54:17.919Z",
+        "test_case_count": 1,
+        "correct_test_case_count": 0,
+        "last_executed_test_case": {
+          "input": "nums=[1,2,3,3]",
+          "expected_output": "true",
+          "test_case_index": 0
+        },
+        "error_offset": 6,
+        "user_logs": "",
+        "error_line": 6
+      },
+      {
+        "token": "00e89fb5-418a-49b9-ad80-ae9ec26e7bdf",
+        "language_id": 2,
+        "status": {
+          "id": 6,
+          "description": "Compilation Error"
+        },
+        "stdout": "",
+        "stderr": "",
+        "compile_output": "",
+        "exit_code": 1,
+        "exit_signal": null,
+        "time": "1.092",
+        "wall_time": "0.488",
+        "memory": 93184,
+        "message": "",
+        "created_at": "2026-12-05T14:54:17.423Z",
+        "finished_at": "2026-12-05T14:54:17.923Z",
+        "test_case_count": 1,
+        "correct_test_case_count": 0,
+        "last_executed_test_case": {
+          "input": "nums=[1,2,3,4]",
+          "expected_output": "false",
+          "test_case_index": 0
+        },
+        "error_offset": 6,
+        "user_logs": "",
+        "error_line": 6
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+[
+ {
+  "url": "https://leetcode.com/submissions/detail/2210304894/v2/check/",
+  "response": {
+   "state": "PENDING"
+  }
+ },
+ {
+  "url": "https://leetcode.com/submissions/detail/2210304894/v2/check/",
+  "response": {
+   "state": "PENDING"
+  }
+ },
+ {
+  "url": "https://leetcode.com/submissions/detail/2210304894/v2/check/",
+  "response": {
+   "state": "PENDING"
+  }
+ },
+ {
+  "url": "https://leetcode.com/submissions/detail/2210304894/v2/check/",
+  "response": {
+   "status_code": 10,
+   "lang": "java",
+   "run_success": true,
+   "question_id": "1",
+   "finished": true,
+   "total_correct": 66,
+   "total_testcases": 66,
+   "pretty_lang": "Java",
+   "submission_id": "2210304894",
+   "status_msg": "Accepted",
+   "state": "SUCCESS"
+  }
+ }
+]
