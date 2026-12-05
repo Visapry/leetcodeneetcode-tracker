@@ -8,8 +8,9 @@ H = {"X-API-Key": "k"}
 
 @pytest.fixture()
 def client(conn, paths, monkeypatch):
-    monkeypatch.setenv("API_KEY", "k")
-    monkeypatch.setenv("USER_NAME", "alice")
+    monkeypatch.setenv("API_KEYS", "alice:k,bob:k2")
+    monkeypatch.delenv("API_KEY", raising=False)
+    monkeypatch.delenv("USER_NAME", raising=False)
     from app import main
     from app.resolver import Resolver
     main._resolver = Resolver(*paths, fetch=lambda u: (_ for _ in ()).throw(RuntimeError("offline")))
@@ -34,6 +35,26 @@ def test_auth(client, conn):
     assert client.post("/api/solves", json=body(submission_id="2")).status_code == 401
     assert client.post("/api/solves", json=body(submission_id="2"), headers={"X-API-Key": "no"}).status_code == 401
     assert rows(conn)[0][1] == "alice"
+
+
+def test_each_key_maps_to_its_own_user(client, conn):
+    client.post("/api/solves", json=body(submission_id="1"), headers=H)
+    client.post("/api/solves", json=body(submission_id="2"), headers={"X-API-Key": "k2"})
+    assert [r[1] for r in rows(conn)] == ["alice", "bob"]
+
+
+def test_legacy_single_key_fallback(client, conn, monkeypatch):
+    monkeypatch.delenv("API_KEYS")
+    monkeypatch.setenv("API_KEY", "old")
+    monkeypatch.setenv("USER_NAME", "carol")
+    assert client.post("/api/solves", json=body(), headers=H).status_code == 401
+    assert client.post("/api/solves", json=body(), headers={"X-API-Key": "old"}).status_code == 201
+    assert rows(conn)[0][1] == "carol"
+
+
+def test_docs_are_not_exposed(client):
+    assert client.get("/docs").status_code == 404
+    assert client.get("/openapi.json").status_code == 404
 
 
 def test_body_user_name_ignored(client, conn):

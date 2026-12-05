@@ -19,4 +19,5 @@ export const NEETCODE = {
 export const PROBLEM_PATH = /^\/problems\/([^/?#]+)/;
 export const LOCK_STALE_MS = 10000;
 export const FLUSH_MS = 5000;
-export const DEFAULT_BACKEND = 'http://localhost:8000';
+// build.mjs injects __DEFAULT_BACKEND__; tests and unbundled use fall back to localhost.
+export const DEFAULT_BACKEND = typeof __DEFAULT_BACKEND__ !== 'undefined' ? __DEFAULT_BACKEND__ : 'http://localhost:8000';

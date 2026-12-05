@@ -1,0 +1,20 @@
+# Reverse proxy for the cloud deployment. Caddy obtains and renews the HTTPS certificates itself.
+# API_DOMAIN and GRAFANA_DOMAIN come from .env and must both resolve to this server (two names, because
+# Grafana has its own /api/... routes that would clash with the tracker's /api/solves).
+
+{$API_DOMAIN} {
+	request_body {
+		max_size 64KB
+	}
+	@tracker path /api/solves /healthz
+	handle @tracker {
+		reverse_proxy api:8000
+	}
+	handle {
+		respond "not found" 404
+	}
+}
+
+{$GRAFANA_DOMAIN} {
+	reverse_proxy grafana:3000
+}

@@ -45,15 +45,18 @@ else
   [ -n "$PY" ] || command -v openssl >/dev/null 2>&1 || die "Need openssl or Python to generate random secrets."
   cp .env.example .env
   ask "Your name for the dashboard (stored with each solve)" "${USER:-${USERNAME:-me}}"
-  setenv USER_NAME "$(printf '%s' "$REPLY" | tr -d ' =')"
+  NEW_USER="$(printf '%s' "$REPLY" | tr -d ' =:,')"; NEW_USER="${NEW_USER:-me}"
   ask "Grafana admin password (leave empty to generate one)" ""
   setenv GRAFANA_ADMIN_PASSWORD "${REPLY:-$(randhex)}"
   setenv POSTGRES_PASSWORD "$(randhex)"
   setenv GRAFANA_DB_PASSWORD "$(randhex)"
-  setenv API_KEY "$(randhex)"
+  setenv API_KEYS "$NEW_USER:$(randhex)"
   ok "Wrote .env with generated database passwords and API key"
 fi
-API_KEY="$(envval API_KEY)"; USER_NAME="$(envval USER_NAME)"; GPASS="$(envval GRAFANA_ADMIN_PASSWORD)"
+# API_KEYS is "name:key[,name:key...]"; this script uses the first entry. Older .env files have API_KEY + USER_NAME instead.
+if [ -n "$(envval API_KEYS)" ]; then ENTRY="$(envval API_KEYS)"; ENTRY="${ENTRY%%,*}"; USER_NAME="${ENTRY%%:*}"; API_KEY="${ENTRY#*:}"
+else USER_NAME="$(envval USER_NAME)"; API_KEY="$(envval API_KEY)"; fi
+GPASS="$(envval GRAFANA_ADMIN_PASSWORD)"
 
 # ---- 3. start the stack ---------------------------------------------------------
 step "3/6 Starting Postgres, the API and Grafana"

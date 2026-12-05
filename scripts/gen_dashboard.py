@@ -1,5 +1,8 @@
-"""Generates grafana/dashboards/leetcode.json (kept as a script so the 3 bar panels stay identical)."""
-import json, pathlib
+"""Generates the Grafana dashboards (kept as a script so the 3 bar panels stay identical):
+  grafana/dashboards/leetcode.json         per-user view (user dropdown)
+  grafana/dashboards/leetcode-shared.json  every selected user side by side (panels repeat per user)
+"""
+import copy, json, pathlib
 
 DS = {"type": "grafana-postgresql-datasource", "uid": "leetcode-pg"}
 COL = {"Easy": "green", "Medium": "orange", "Hard": "red"}
@@ -125,7 +128,29 @@ dash = {
     "panels": [cumulative, bar(2, "Easy", 0), bar(3, "Medium", 8), bar(4, "Hard", 16), pie],
 }
 
-if __name__ == "__main__":
-    out = pathlib.Path(__file__).resolve().parent.parent / "grafana" / "dashboards" / "leetcode.json"
-    out.write_text(json.dumps(dash, indent=2), encoding="utf-8")
+def make_shared(per_user):
+    """Shared view: same panels and SQL, repeated once per selected user, side by side (two per row).
+
+    A repeated panel sees $user as a single value, so the per-user queries work unchanged.
+    """
+    d = copy.deepcopy(per_user)
+    d["uid"], d["title"] = "leetcode-shared", "LeetCode + NeetCode Revision Tracker: shared"
+    d["annotations"] = {"list": []}  # annotation SQL is single-user
+    d["templating"]["list"][0].update(
+        label="Users", multi=True, includeAll=True,
+        current={"selected": True, "text": ["All"], "value": ["$__all"]})
+    for p in d["panels"]:
+        p["repeat"], p["repeatDirection"], p["maxPerRow"] = "user", "h", 2
+        p["title"] += " ($user)"
+    return d
+
+
+def write(name, dashboard):
+    out = pathlib.Path(__file__).resolve().parent.parent / "grafana" / "dashboards" / name
+    out.write_text(json.dumps(dashboard, indent=2), encoding="utf-8")
     print("wrote", out)
+
+
+if __name__ == "__main__":
+    write("leetcode.json", dash)
+    write("leetcode-shared.json", make_shared(dash))

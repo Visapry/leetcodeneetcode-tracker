@@ -13,7 +13,8 @@ from .resolver import Resolver, UnresolvableDifficulty
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
 log = logging.getLogger("api")
 
-app = FastAPI(title="LeetCode tracker")
+# Interactive docs are off: the API is public behind the reverse proxy.
+app = FastAPI(title="LeetCode tracker", docs_url=None, redoc_url=None, openapi_url=None)
 _resolver = None
 
 
@@ -35,23 +36,47 @@ async def _log_422(request: Request, exc: RequestValidationError):
 def _startup():
     db.migrate()
     get_resolver()
+    if not load_keys():
+        log.error("no API keys configured (set API_KEYS=name:key,...): every request will be rejected")
 
 
-def check_key(x_api_key: str | None = Header(default=None)):
-    expected = os.environ.get("API_KEY", "")
-    if not expected or not x_api_key or not hmac.compare_digest(x_api_key, expected):
+def load_keys() -> dict[str, str]:
+    """Map API key -> user name.
+
+    API_KEYS="alice:key1,bob:key2" (names must not contain ':' or ','). If API_KEYS is unset, falls back to the
+    single-user API_KEY + USER_NAME pair so existing local setups keep working.
+    """
+    keys: dict[str, str] = {}
+    for part in os.environ.get("API_KEYS", "").split(","):
+        name, sep, key = part.strip().partition(":")
+        if sep and name.strip() and key.strip():
+            keys[key.strip()] = name.strip()
+    if not keys and os.environ.get("API_KEY"):
+        keys[os.environ["API_KEY"]] = os.environ.get("USER_NAME", "me")
+    return keys
+
+
+def check_key(x_api_key: str | None = Header(default=None)) -> str:
+    """Authenticate the request and return the user name that owns the key."""
+    user = None
+    if x_api_key:
+        for key, name in load_keys().items():  # compare against every key so timing does not reveal a match
+            if hmac.compare_digest(x_api_key, key):
+                user = name
+    if user is None:
         raise HTTPException(401, "bad or missing API key")
+    return user
 
 
-@app.post("/api/solves", status_code=201, dependencies=[Depends(check_key)])
-def post_solve(body: SolveIn, response: Response):
+@app.post("/api/solves", status_code=201)
+def post_solve(body: SolveIn, response: Response, user_name: str = Depends(check_key)):
     try:
         r = get_resolver().resolve(body.site, body.site_slug, body.title, body.difficulty, body.problem_number)
     except UnresolvableDifficulty:
         log.warning("422 cannot determine difficulty for %s %s (payload difficulty=%s)", body.site, body.site_slug, body.difficulty)
         raise HTTPException(422, "cannot determine difficulty")
     row = body.model_dump()
-    row.update(user_name=os.environ.get("USER_NAME", "me"), problem_key=r.problem_key,
+    row.update(user_name=user_name, problem_key=r.problem_key,
                problem_number=r.problem_number,
                title=r.title or body.title, difficulty=r.difficulty, site_difficulty=r.site_difficulty)
     created = db.insert_solve(row)

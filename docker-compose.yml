@@ -26,8 +26,9 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB}
       POSTGRES_HOST: postgres
-      API_KEY: ${API_KEY}
-      USER_NAME: ${USER_NAME}
+      API_KEYS: ${API_KEYS:-}
+      API_KEY: ${API_KEY:-}
+      USER_NAME: ${USER_NAME:-}
       INDEX_PATH: /srv/index/problems.json
       INDEX_EXTRA_PATH: /srv/data/index_extra.json
     volumes:
@@ -51,6 +52,11 @@ services:
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD}
       GF_AUTH_ANONYMOUS_ENABLED: "false"
       GF_USERS_DEFAULT_THEME: dark
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_USERS_AUTO_ASSIGN_ORG_ROLE: Viewer
+      GF_SECURITY_DISABLE_GRAVATAR: "true"
+      GF_SECURITY_COOKIE_SECURE: ${GRAFANA_COOKIE_SECURE:-false}
+      GF_SERVER_ROOT_URL: ${GRAFANA_ROOT_URL:-http://localhost:3000}
       GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/leetcode.json
       POSTGRES_DB: ${POSTGRES_DB}
       GRAFANA_DB_PASSWORD: ${GRAFANA_DB_PASSWORD}
@@ -59,3 +65,25 @@ services:
       - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
     ports:
       - "127.0.0.1:3000:3000"
+
+  # Public HTTPS entry point. Only started with the "cloud" profile (COMPOSE_PROFILES=cloud in the server's .env).
+  # It is the only service that publishes ports on all interfaces; everything else stays on 127.0.0.1.
+  caddy:
+    image: caddy:2
+    profiles: ["cloud"]
+    restart: unless-stopped
+    depends_on: [api, grafana]
+    environment:
+      API_DOMAIN: ${API_DOMAIN:-}
+      GRAFANA_DOMAIN: ${GRAFANA_DOMAIN:-}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    ports:
+      - "80:80"
+      - "443:443"
+
+volumes:
+  caddy_data:
+  caddy_config:

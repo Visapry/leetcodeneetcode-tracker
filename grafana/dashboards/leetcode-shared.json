@@ -1,0 +1,459 @@
+{
+  "uid": "leetcode-shared",
+  "title": "LeetCode + NeetCode Revision Tracker: shared",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": true,
+  "refresh": "1m",
+  "time": {
+    "from": "now-30d",
+    "to": "now"
+  },
+  "timezone": "browser",
+  "templating": {
+    "list": [
+      {
+        "name": "user",
+        "label": "Users",
+        "type": "query",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "leetcode-pg"
+        },
+        "query": "SELECT DISTINCT user_name FROM solves ORDER BY 1",
+        "refresh": 1,
+        "multi": true,
+        "includeAll": true,
+        "sort": 1,
+        "definition": "SELECT DISTINCT user_name FROM solves ORDER BY 1",
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        }
+      }
+    ]
+  },
+  "annotations": {
+    "list": []
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Cumulative solves ($user)",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "leetcode-pg"
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "leetcode-pg"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT solved_at AS time,\n       n     AS \"Easy\",\n       label AS \"Easy label\"\nFROM (\n  SELECT solved_at,\n         count(*) OVER (ORDER BY solved_at, id) AS n,\n         coalesce('#' || problem_number || ' ', '') || coalesce(title, site_slug) AS label\n  FROM solves\n  WHERE user_name = '$user' AND difficulty = 'Easy'\n) t\nWHERE $__timeFilter(solved_at)\nUNION ALL\n-- final point at the right edge of the range so the line keeps flowing to \"now\"\nSELECT $__timeTo(),\n       (SELECT count(*) FROM solves WHERE user_name = '$user' AND difficulty = 'Easy' AND solved_at <= $__timeTo()),\n       NULL\nORDER BY 1;",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "leetcode-pg"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT solved_at AS time,\n       n     AS \"Medium\",\n       label AS \"Medium label\"\nFROM (\n  SELECT solved_at,\n         count(*) OVER (ORDER BY solved_at, id) AS n,\n         coalesce('#' || problem_number || ' ', '') || coalesce(title, site_slug) AS label\n  FROM solves\n  WHERE user_name = '$user' AND difficulty = 'Medium'\n) t\nWHERE $__timeFilter(solved_at)\nUNION ALL\n-- final point at the right edge of the range so the line keeps flowing to \"now\"\nSELECT $__timeTo(),\n       (SELECT count(*) FROM solves WHERE user_name = '$user' AND difficulty = 'Medium' AND solved_at <= $__timeTo()),\n       NULL\nORDER BY 1;",
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "leetcode-pg"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT solved_at AS time,\n       n     AS \"Hard\",\n       label AS \"Hard label\"\nFROM (\n  SELECT solved_at,\n         count(*) OVER (ORDER BY solved_at, id) AS n,\n         coalesce('#' || problem_number || ' ', '') || coalesce(title, site_slug) AS label\n  FROM solves\n  WHERE user_name = '$user' AND difficulty = 'Hard'\n) t\nWHERE $__timeFilter(solved_at)\nUNION ALL\n-- final point at the right edge of the range so the line keeps flowing to \"now\"\nSELECT $__timeTo(),\n       (SELECT count(*) FROM solves WHERE user_name = '$user' AND difficulty = 'Hard' AND solved_at <= $__timeTo()),\n       NULL\nORDER BY 1;",
+          "refId": "C"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "showPoints": "always",
+            "pointSize": 6,
+            "lineWidth": 2,
+            "spanNulls": true
+          },
+          "min": 0,
+          "decimals": 0
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Easy"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "green"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Medium"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "orange"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Hard"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "red"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/ label$/"
+            },
+            "properties": [
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "legend": true,
+                  "viz": true,
+                  "tooltip": false
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "all",
+          "sort": "none"
+        }
+      },
+      "repeat": "user",
+      "repeatDirection": "h",
+      "maxPerRow": 2
+    },
+    {
+      "id": 2,
+      "type": "barchart",
+      "title": "Solve time: Easy ($user)",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "leetcode-pg"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 8,
+        "x": 0,
+        "y": 10
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "leetcode-pg"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT b.label AS bucket, count(s.id) AS solves\nFROM (VALUES (1,'0-20 min'),(2,'20-40 min'),(3,'40-60 min'),(4,'60+ min')) b(ord, label)\nLEFT JOIN solves s\n  ON s.user_name = '$user'\n AND s.difficulty = 'Easy'\n AND $__timeFilter(s.solved_at)\n AND CASE WHEN s.active_seconds < 1200 THEN 1\n          WHEN s.active_seconds < 2400 THEN 2\n          WHEN s.active_seconds < 3600 THEN 3\n          ELSE 4 END = b.ord\nGROUP BY b.ord, b.label\nORDER BY b.ord;",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "green"
+          },
+          "decimals": 0,
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "xField": "bucket",
+        "orientation": "vertical",
+        "showValue": "always",
+        "legend": {
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "single"
+        },
+        "xTickLabelRotation": 0
+      },
+      "repeat": "user",
+      "repeatDirection": "h",
+      "maxPerRow": 2
+    },
+    {
+      "id": 3,
+      "type": "barchart",
+      "title": "Solve time: Medium ($user)",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "leetcode-pg"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 8,
+        "x": 8,
+        "y": 10
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "leetcode-pg"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT b.label AS bucket, count(s.id) AS solves\nFROM (VALUES (1,'0-20 min'),(2,'20-40 min'),(3,'40-60 min'),(4,'60+ min')) b(ord, label)\nLEFT JOIN solves s\n  ON s.user_name = '$user'\n AND s.difficulty = 'Medium'\n AND $__timeFilter(s.solved_at)\n AND CASE WHEN s.active_seconds < 1200 THEN 1\n          WHEN s.active_seconds < 2400 THEN 2\n          WHEN s.active_seconds < 3600 THEN 3\n          ELSE 4 END = b.ord\nGROUP BY b.ord, b.label\nORDER BY b.ord;",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "orange"
+          },
+          "decimals": 0,
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "xField": "bucket",
+        "orientation": "vertical",
+        "showValue": "always",
+        "legend": {
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "single"
+        },
+        "xTickLabelRotation": 0
+      },
+      "repeat": "user",
+      "repeatDirection": "h",
+      "maxPerRow": 2
+    },
+    {
+      "id": 4,
+      "type": "barchart",
+      "title": "Solve time: Hard ($user)",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "leetcode-pg"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 8,
+        "x": 16,
+        "y": 10
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "leetcode-pg"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT b.label AS bucket, count(s.id) AS solves\nFROM (VALUES (1,'0-20 min'),(2,'20-40 min'),(3,'40-60 min'),(4,'60+ min')) b(ord, label)\nLEFT JOIN solves s\n  ON s.user_name = '$user'\n AND s.difficulty = 'Hard'\n AND $__timeFilter(s.solved_at)\n AND CASE WHEN s.active_seconds < 1200 THEN 1\n          WHEN s.active_seconds < 2400 THEN 2\n          WHEN s.active_seconds < 3600 THEN 3\n          ELSE 4 END = b.ord\nGROUP BY b.ord, b.label\nORDER BY b.ord;",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "red"
+          },
+          "decimals": 0,
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "xField": "bucket",
+        "orientation": "vertical",
+        "showValue": "always",
+        "legend": {
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "single"
+        },
+        "xTickLabelRotation": 0
+      },
+      "repeat": "user",
+      "repeatDirection": "h",
+      "maxPerRow": 2
+    },
+    {
+      "id": 5,
+      "type": "piechart",
+      "title": "Unique problems solved ($user)",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "leetcode-pg"
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 24,
+        "x": 0,
+        "y": 19
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "leetcode-pg"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT d.difficulty, count(DISTINCT s.problem_key) AS solved\nFROM (VALUES (1,'Easy'),(2,'Medium'),(3,'Hard')) d(ord, difficulty)\nLEFT JOIN solves s ON s.difficulty = d.difficulty\n                  AND s.user_name = '$user'\nGROUP BY d.ord, d.difficulty\nORDER BY d.ord;",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 0
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Easy"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "green"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Medium"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "orange"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Hard"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "red"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "pieType": "pie",
+        "displayLabels": [
+          "name",
+          "value",
+          "percent"
+        ],
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^solved$/",
+          "values": true
+        },
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "showLegend": true,
+          "values": [
+            "value",
+            "percent"
+          ]
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      },
+      "repeat": "user",
+      "repeatDirection": "h",
+      "maxPerRow": 2
+    }
+  ]
+}
