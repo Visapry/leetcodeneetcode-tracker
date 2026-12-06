@@ -1,5 +1,8 @@
 # LeetCode + NeetCode tracker Setup
 
+<img width="832" height="38" alt="image" src="https://github.com/user-attachments/assets/0242ff59-cfe5-4520-9b4e-b54d707f0454" />
+
+
 This logs every problem you solve on LeetCode and NeetCode, with how long it took, and shows it on a shared dashboard. You need a browser (Chrome or Opera GX).
 
 You will be sent four things by me: a script file (`leetcode-tracker.user.js`), a **backend URL**, your personal **API key**, and a **dashboard link with a login**. Keep the API key private.
